@@ -1,0 +1,54 @@
+### IntelliJ IDEA ###
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+### Eclipse ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### VS Code ###
+.vscode/
+
+### Mac OS ###
+.DS_Store
+
+
+# IntelliJ IDEA
+.idea/*
+!.idea/modules.xml
+!.idea/misc.xml
+!.idea/libraries/
+!.idea/artifacts/
+
+# IDE backups
+idea-backup-*/
+
+# Build output
+build/
+target/
+*.class
+
+# Gradle
+.gradle/
+
+# Logs
+*.log
+
+# OS
+Thumbs.db
