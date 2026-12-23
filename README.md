@@ -14,6 +14,58 @@
 - Java 21
 - JUnit 5.13.4
 
+## Быстрый запуск
+
+Для игры понадобится JDK 21 и распакованный дистрибутив Heroes Battle из задания. Готовый модуль [heroes-student.jar](dist/heroes-student.jar) уже собран. Его загружает игра при старте.
+
+1. Закройте игру. Сохраните исходный `heroes/jars/obf.jar` за пределами папки `jars`.
+2. Скопируйте `dist/heroes-student.jar` в `heroes/jars/` и переименуйте копию в `obf.jar`. Оставьте в этой папке только одну версию модуля с алгоритмами.
+3. Откройте терминал в папке `heroes` и выполните `java -jar "Heroes Battle-1.0.0.jar"` с Java 21.
+4. Выберите «Начать новую игру» → «Создать армию» → «Сгенерировать пресет». Расставьте бойцов игрока справа, подтвердите состав кнопкой «Создать армию» и нажмите «Начать бой».
+
+![Победа компьютера в Heroes Battle. Справа виден журнал последних атак.](docs/battle.png)
+
+## Структура проекта
+
+| Путь | Содержимое |
+|---|---|
+| [src/programs/](src/programs/) | Реализации четырёх игровых алгоритмов |
+| [test/programs/](test/programs/) | Модульные тесты JUnit |
+| [libs/](libs/) | Библиотека heroes_task_lib с интерфейсами и моделями игры |
+| [libs/test/](libs/test/) | JUnit Platform Console Standalone 1.13.4 для запуска тестов |
+| [dist/heroes-student.jar](dist/heroes-student.jar) | Готовый модуль для подключения к игре |
+
+## Сборка JAR
+
+Команды рассчитаны на Bash в Linux. Выполняйте их из корня репозитория в одном терминале. Проверьте версии команд `java -version` и `javac -version`. Обе должны показывать 21. Если в системе несколько JDK, сначала добавьте каталог `bin` нужной версии в начало `PATH`.
+
+Обе библиотеки уже находятся в репозитории. Для сборки достаточно JDK 21.
+
+```bash
+mkdir -p build/classes dist
+javac -encoding UTF-8 -cp libs/heroes_task_lib-1.0-SNAPSHOT.jar \
+  -d build/classes src/programs/*.java
+jar --create --file dist/heroes-student.jar -C build/classes .
+jar --list --file dist/heroes-student.jar
+```
+
+В каталоге `programs/` внутри JAR должны быть четыре класса с суффиксом `Impl`. После пересборки повторите установку модуля из раздела «Быстрый запуск».
+
+## Запуск тестов
+
+Следующие команды проверяют именно тот JAR, который подключается к игре. Чтобы проверить изменения в исходниках, сначала пересоберите модуль.
+
+```bash
+mkdir -p build/tests
+junit=libs/test/junit-platform-console-standalone-1.13.4.jar
+classpath="dist/heroes-student.jar:libs/heroes_task_lib-1.0-SNAPSHOT.jar"
+javac -encoding UTF-8 -cp "$classpath:$junit" -d build/tests test/programs/*.java
+java -jar "$junit" execute --class-path "$classpath:build/tests" \
+  --scan-class-path --fail-if-no-tests --details summary
+```
+
+Ожидаемый результат — 50 успешных тестов и 0 ошибок.
+
 ## Алгоритмы
 
 ### 1. Определение доступных целей для атаки
